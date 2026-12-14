@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XPI — Pocket OS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101211;color:#eef3ed;font-family:Arial,sans-serif}
+header{padding:22px 8%;border-bottom:1px solid #303a34;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#b7f36b}
+nav a{color:#aaa;text-decoration:none;margin-left:24px;font-size:13px}
+nav a:hover{color:#b7f36b}
+.hero{padding:110px 8%;max-width:1100px;margin:auto}
+.tag{color:#b7f36b;font-family:monospace;font-size:12px}
+h1{font-size:76px;letter-spacing:-5px;margin:20px 0}
+h1 span{color:#b7f36b}
+p{color:#9aa79d;line-height:1.8}
+.button{display:inline-block;background:#b7f36b;color:#14200d;padding:13px 20px;border-radius:5px;text-decoration:none;font-weight:bold;margin:20px 10px 0 0}
+.secondary{background:#202622;color:white;border:1px solid #39433c}
+section{padding:65px 8%;border-top:1px solid #303a34}
+h2{font-size:32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:30px}
+.card{background:#191e1b;border:1px solid #303a34;padding:23px;border-radius:7px}
+.card h3{color:#b7f36b}
+.card p{font-size:13px}
+.download{border:1px solid #526b43;background:#192218;padding:25px;border-radius:8px;margin-top:25px}
+.version{color:#b7f36b;font-family:monospace}
+footer{padding:30px 8%;color:#777;font:12px monospace}
+@media(max-width:600px){h1{font-size:53px}header{padding:18px 5%}nav a{margin-left:9px;font-size:11px}.hero{padding:75px 6%}section{padding:50px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">XPI.</div>
+<nav>
+<a href="#about">About</a>
+<a href="#features">Features</a>
+<a href="#downloads">Downloads</a>
+</nav>
+</header>
+
+<div class="hero">
+<div class="tag">● INDEPENDENT OPERATING SYSTEM PROJECT</div>
+<h1>Small devices.<br><span>Big ideas.</span></h1>
+<p>XPI is a bare-metal operating system project for x86 Pocket PCs and other compact devices. Built from the ground up.</p>
+<a class="button" href="#downloads">Get XPI ↗</a>
+<a class="button secondary" href="#about">Explore project</a>
+</div>
+
+<section id="about">
+<div class="tag">01 / ABOUT</div>
+<h2>A new OS for small machines.</h2>
+<p>XPI aims to bring a purpose-built operating system to compact x86 hardware. Not just another desktop theme. A new foundation.</p>
+</section>
+
+<section id="features">
+<div class="tag">02 / FEATURES</div>
+<h2>Project direction</h2>
+<div class="cards">
+<div class="card"><h3>01 / Bare metal</h3><p>Designed around direct hardware operation.</p></div>
+<div class="card"><h3>02 / x86</h3><p>Targeting x86-based hardware.</p></div>
+<div class="card"><h3>03 / Pocket PCs</h3><p>Designed with compact devices in mind.</p></div>
+</div>
+</section>
+
+<section id="downloads">
+<div class="tag">03 / DOWNLOADS</div>
+<h2>Get XPI.</h2>
+<div class="download">
+<div class="version">PUBLIC BETA 1</div>
+<h3>XPI Beta 1</h3>
+<p>First public XPI release.</p>
+<a class="button" href="https://archive.org/download/xpi_20261214/">Download from Internet Archive ↗</a>
+<a class="button secondary" href="https://archive.org/details/xpi_20261214">Release details ↗</a>
+</div>
+</section>
+
+<footer>
+XPI. — An independent x86 operating system project.
+<br><br>
+© 2026 XPI Project
+</footer>
+</body>
+</html>

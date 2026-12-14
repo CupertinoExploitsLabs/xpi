@@ -3,35 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XPI — Pocket OS</title>
+<title>XPI — Official Website</title>
 <style>
+:root{--bg:#101211;--panel:#191e1b;--line:#303a34;--text:#eef3ed;--muted:#9aa79d;--green:#b7f36b}
 *{box-sizing:border-box}
-body{margin:0;background:#101211;color:#eef3ed;font-family:Arial,sans-serif}
-header{padding:22px 8%;border-bottom:1px solid #303a34;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;color:#b7f36b}
-nav a{color:#aaa;text-decoration:none;margin-left:24px;font-size:13px}
-nav a:hover{color:#b7f36b}
-.hero{padding:110px 8%;max-width:1100px;margin:auto}
-.tag{color:#b7f36b;font-family:monospace;font-size:12px}
-h1{font-size:76px;letter-spacing:-5px;margin:20px 0}
-h1 span{color:#b7f36b}
-p{color:#9aa79d;line-height:1.8}
-.button{display:inline-block;background:#b7f36b;color:#14200d;padding:13px 20px;border-radius:5px;text-decoration:none;font-weight:bold;margin:20px 10px 0 0}
-.secondary{background:#202622;color:white;border:1px solid #39433c}
-section{padding:65px 8%;border-top:1px solid #303a34}
-h2{font-size:32px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:30px}
-.card{background:#191e1b;border:1px solid #303a34;padding:23px;border-radius:7px}
-.card h3{color:#b7f36b}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Arial,sans-serif}
+header{position:sticky;top:0;background:#101211ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:20px 8%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;color:var(--green)}
+nav{display:flex;gap:25px}
+nav a{color:var(--muted);text-decoration:none;font-size:13px}
+nav a:hover{color:var(--green)}
+.hero{max-width:1100px;margin:auto;padding:100px 25px 85px}
+.tag{color:var(--green);font:11px monospace;letter-spacing:2px}
+h1{font-size:clamp(55px,9vw,90px);letter-spacing:-5px;line-height:1;margin:25px 0}
+h1 span{color:var(--green)}
+p{color:var(--muted);line-height:1.8}
+.intro{max-width:600px;font-size:17px}
+.button{display:inline-block;background:var(--green);color:#14200d;padding:12px 19px;border-radius:5px;text-decoration:none;font-weight:bold;font-size:13px;margin:15px 10px 0 0;transition:.2s}
+.button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.secondary{background:#202622;color:white;border:1px solid var(--line)}
+section{padding:70px 8%;border-top:1px solid var(--line)}
+.container{max-width:1100px;margin:auto}
+h2{font-size:34px;letter-spacing:-1px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:23px}
+.card h3{color:var(--green);font-size:16px}
 .card p{font-size:13px}
-.download{border:1px solid #526b43;background:#192218;padding:25px;border-radius:8px;margin-top:25px}
-.version{color:#b7f36b;font-family:monospace}
-footer{padding:30px 8%;color:#777;font:12px monospace}
-@media(max-width:600px){h1{font-size:53px}header{padding:18px 5%}nav a{margin-left:9px;font-size:11px}.hero{padding:75px 6%}section{padding:50px 6%}}
+.terminal{margin-top:35px;background:#141916;border:1px solid #354239;border-radius:8px;padding:22px;font:13px/2 monospace;color:#aab8ad}
+.terminal strong{color:var(--green)}
+.download{margin-top:25px;padding:28px;background:var(--panel);border:1px solid #526b43;border-radius:8px}
+footer{padding:30px 8%;color:#77847a;border-top:1px solid var(--line);font:12px monospace}
+@media(max-width:700px){header{padding:18px 5%}nav{gap:12px}nav a{font-size:11px}.cards{grid-template-columns:1fr}section{padding:55px 6%}.hero{padding:75px 6%}}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">XPI.</div>
 <nav>
@@ -40,22 +46,29 @@ footer{padding:30px 8%;color:#777;font:12px monospace}
 <a href="#downloads">Downloads</a>
 </nav>
 </header>
-
+<main>
 <div class="hero">
 <div class="tag">● INDEPENDENT OPERATING SYSTEM PROJECT</div>
 <h1>Small devices.<br><span>Big ideas.</span></h1>
-<p>XPI is a bare-metal operating system project for x86 Pocket PCs and other compact devices. Built from the ground up.</p>
+<p class="intro">XPI is a bare-metal operating system project for x86 Pocket PCs and other compact devices. Built from the ground up.</p>
 <a class="button" href="#downloads">Get XPI ↗</a>
 <a class="button secondary" href="#about">Explore project</a>
+<div class="terminal">
+<strong>xpi@dev:~$</strong> xpi --info<br>
+XPI operating system project<br>
+architecture : x86<br>
+target : Pocket PCs / compact devices<br>
+foundation : bare metal<br>
+status : under development<br>
+<strong>xpi@dev:~$</strong> _
 </div>
-
-<section id="about">
+</div>
+<section id="about"><div class="container">
 <div class="tag">01 / ABOUT</div>
 <h2>A new OS for small machines.</h2>
 <p>XPI aims to bring a purpose-built operating system to compact x86 hardware. Not just another desktop theme. A new foundation.</p>
-</section>
-
-<section id="features">
+</div></section>
+<section id="features"><div class="container">
 <div class="tag">02 / FEATURES</div>
 <h2>Project direction</h2>
 <div class="cards">
@@ -63,24 +76,18 @@ footer{padding:30px 8%;color:#777;font:12px monospace}
 <div class="card"><h3>02 / x86</h3><p>Targeting x86-based hardware.</p></div>
 <div class="card"><h3>03 / Pocket PCs</h3><p>Designed with compact devices in mind.</p></div>
 </div>
-</section>
-
-<section id="downloads">
+</div></section>
+<section id="downloads"><div class="container">
 <div class="tag">03 / DOWNLOADS</div>
 <h2>Get XPI.</h2>
 <div class="download">
-<div class="version">PUBLIC BETA 1</div>
-<h3>XPI Beta 1</h3>
-<p>First public XPI release.</p>
-<a class="button" href="https://archive.org/download/xpi_20261214/">Download from Internet Archive ↗</a>
-<a class="button secondary" href="https://archive.org/details/xpi_20261214">Release details ↗</a>
+<div class="tag">LATEST RELEASE</div>
+<h3>Download XPI</h3>
+<p>Get the latest available version of XPI.</p>
+<a class="button" href="https://archive.org/details/xpi_20261214">Download latest version ↗</a>
 </div>
-</section>
-
-<footer>
-XPI. — An independent x86 operating system project.
-<br><br>
-© 2026 XPI Project
-</footer>
+</div></section>
+</main>
+<footer>XPI. — An independent x86 operating system project.<br><br>© 2026 XPI Project</footer>
 </body>
 </html>

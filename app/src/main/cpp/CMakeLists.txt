@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.4.1)
+project(xpi C)
+add_library(xpi SHARED xpi_jni.c core.c ui.c xpemu.c)
+target_compile_options(xpi PRIVATE -O2 -std=gnu99 -fno-strict-aliasing -Wall)
+target_link_libraries(xpi android log jnigraphics m)

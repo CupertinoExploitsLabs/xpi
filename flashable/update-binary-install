@@ -1,0 +1,18 @@
+#!/sbin/sh
+# Recovery runs this with: $1 = API version, $2 = fd for messages, $3 = path of the zip
+OUTFD=$2; ZIP=$3
+ui_print() { echo "ui_print $1" >&$OUTFD; echo "ui_print" >&$OUTFD; }
+ui_print "XPi installer"
+mount /system 2>/dev/null
+mount -o rw,remount /system 2>/dev/null
+if ! grep -q " /system " /proc/mounts; then ui_print "ERROR: cannot mount /system, nothing changed"; exit 1; fi
+mkdir -p /tmp/xpi_install
+unzip -o "$ZIP" 'system/app/XPi.apk' -d /tmp/xpi_install >/dev/null 2>&1
+if [ ! -f /tmp/xpi_install/system/app/XPi.apk ]; then ui_print "ERROR: APK missing in the zip, nothing changed"; exit 1; fi
+cp /tmp/xpi_install/system/app/XPi.apk /system/app/XPi.apk || { ui_print "ERROR: copy failed"; exit 1; }
+chmod 644 /system/app/XPi.apk
+chown 0.0 /system/app/XPi.apk 2>/dev/null
+sync
+umount /system 2>/dev/null
+ui_print "Done. Reboot, press Home and choose XPi."
+exit 0

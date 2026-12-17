@@ -1,0 +1,16 @@
+apply plugin: 'com.android.application'
+android {
+    compileSdkVersion 33
+    ndkVersion "21.4.7075529"            // r21 is the newest NDK that still targets old Android; it builds the native part for API 16+ even though the app installs on 4.0
+    defaultConfig {
+        applicationId "org.xpi.os"
+        minSdkVersion 14               // Android 4.0
+        targetSdkVersion 15              // old phone: no runtime permission prompts
+        versionCode 1
+        versionName "1.0"
+        ndk { abiFilters 'armeabi-v7a', 'x86' }   // phone + the PC emulator (x86 is much faster there)
+        externalNativeBuild { cmake { cFlags "-O2" } }
+    }
+    externalNativeBuild { cmake { path "src/main/cpp/CMakeLists.txt" } }
+    aaptOptions { noCompress "bin", "wav" }
+}

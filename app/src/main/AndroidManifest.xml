@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.xpi.os">
+    <application android:label="XPi" android:allowBackup="true">
+        <activity android:name=".MainActivity"
+                  android:label="XPi (emulated)"
+                  android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+                  android:screenOrientation="sensorLandscape"
+                  android:launchMode="singleTask"
+                  android:configChanges="orientation|keyboardHidden|keyboard|screenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <!-- lets you choose XPi as the phone's home screen -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.HOME"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <!-- a second icon that runs the UI code directly on the phone instead of emulating the PC kernel (faster, not the real OS) -->
+        <activity-alias android:name=".NativeLauncher"
+                        android:targetActivity=".MainActivity"
+                        android:label="XPi (native)">
+            <meta-data android:name="xpi.mode" android:value="native"/>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>

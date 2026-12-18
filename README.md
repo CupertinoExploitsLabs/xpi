@@ -1,4 +1,4 @@
-# XPi for Android (built for the Samsung GT-I8262; installs on Android 4.0 and newer; 800x480 landscape)
+# XPi  for Android and pc (built for the Samsung GT-I8262(is a test device); installs on Android 4.0 and newer; 800x480 landscape)
 
 The app has two ways to run XPi on an 800x480 surface - exactly this phone's screen turned sideways:
 

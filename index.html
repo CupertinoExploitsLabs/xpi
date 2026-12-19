@@ -73,6 +73,10 @@ code { background: color-mix(in srgb, var(--luna) 12%, transparent); padding: 0.
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .pill { font: 500 0.8rem/1 var(--font-mono); padding: 8px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); }
 
+.btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 13px 20px; border-radius: 7px; background: var(--grass); color: #fff; font: 600 1rem/1 var(--font-ui); text-decoration: none; border: 1px solid rgba(0, 0, 0, 0.18); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3); }
+.btn:hover { filter: brightness(1.08); }
+.btn small { font: 400 0.8rem/1 var(--font-mono); opacity: 0.9; }
+
 /* mock desktop */
 .desk { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 40px -22px rgba(10, 30, 80, 0.55);
   background: linear-gradient(var(--sky-top), var(--sky-bot) 62%); aspect-ratio: 5 / 4; min-height: 300px; }
@@ -161,6 +165,7 @@ footer { padding-block: 32px 48px; border-top: 1px solid var(--line); color: var
           <span class="pill">800×600 or 800×480</span>
           <span class="pill">Saves files to disk</span>
         </div>
+        <a class="btn" href="https://archive.org/details/xpi_20261214" target="_blank" rel="noopener">Download XPi <small>Internet Archive</small></a>
       </div>
       <figure style="margin:0">
         <div class="desk" id="desk">
@@ -234,7 +239,7 @@ flowchart LR
     <section id="run">
       <div class="sec-head">
         <h2>Run it</h2>
-        <p>Pick where you want to try it.</p>
+        <p>Get the disk image from the <a href="https://archive.org/details/xpi_20261214" target="_blank" rel="noopener">Internet Archive</a> (XPi public beta 1), then pick where to run it.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Where to run XPi">
         <button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true" type="button">UTM on a Mac</button>
@@ -300,7 +305,7 @@ flowchart LR
   </main>
 
   <footer>
-    <p>XPi's icons, wallpapers and sounds come from Microsoft's Windows XP and were supplied by the author. Builds that contain them are for private use, so no download is offered on this page.</p>
+    <p>XPi's icons, wallpapers and sounds come from Microsoft's Windows XP and were supplied by the author. They remain Microsoft's property. The disk image linked on this page is hosted by the author on the Internet Archive.</p>
     <p>XPi is an independent hobby project and is not affiliated with or endorsed by Microsoft.</p>
   </footer>
 </div>

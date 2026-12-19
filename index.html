@@ -1,93 +1,446 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XPI — Official Website</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>XPi OS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Project page for XPi, a small hobby operating system written from scratch in the style of Windows XP. Explains what it does, how it is built, how to run it in a virtual machine or in an Android app with a built-in emulator, and what is tested and what is not. Blue and green retro-desktop look, with a clickable mock Start menu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#101211;--panel:#191e1b;--line:#303a34;--text:#eef3ed;--muted:#9aa79d;--green:#b7f36b}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Arial,sans-serif}
-header{position:sticky;top:0;background:#101211ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:20px 8%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900;color:var(--green)}
-nav{display:flex;gap:25px}
-nav a{color:var(--muted);text-decoration:none;font-size:13px}
-nav a:hover{color:var(--green)}
-.hero{max-width:1100px;margin:auto;padding:100px 25px 85px}
-.tag{color:var(--green);font:11px monospace;letter-spacing:2px}
-h1{font-size:clamp(55px,9vw,90px);letter-spacing:-5px;line-height:1;margin:25px 0}
-h1 span{color:var(--green)}
-p{color:var(--muted);line-height:1.8}
-.intro{max-width:600px;font-size:17px}
-.button{display:inline-block;background:var(--green);color:#14200d;padding:12px 19px;border-radius:5px;text-decoration:none;font-weight:bold;font-size:13px;margin:15px 10px 0 0;transition:.2s}
-.button:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.secondary{background:#202622;color:white;border:1px solid var(--line)}
-section{padding:70px 8%;border-top:1px solid var(--line)}
-.container{max-width:1100px;margin:auto}
-h2{font-size:34px;letter-spacing:-1px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:23px}
-.card h3{color:var(--green);font-size:16px}
-.card p{font-size:13px}
-.terminal{margin-top:35px;background:#141916;border:1px solid #354239;border-radius:8px;padding:22px;font:13px/2 monospace;color:#aab8ad}
-.terminal strong{color:var(--green)}
-.download{margin-top:25px;padding:28px;background:var(--panel);border:1px solid #526b43;border-radius:8px}
-footer{padding:30px 8%;color:#77847a;border-top:1px solid var(--line);font:12px monospace}
-@media(max-width:700px){header{padding:18px 5%}nav{gap:12px}nav a{font-size:11px}.cards{grid-template-columns:1fr}section{padding:55px 6%}.hero{padding:75px 6%}}
+/* Layout: one narrow reading column under a hero that pairs the pitch with a small working mock desktop.
+   Palette: Luna blue for chrome, grass green for the start button, blue-tinted neutrals. Type: Plex Sans + Plex Mono, like system UI + terminal. */
+:root {
+  --bg: #f1f5fc;
+  --surface: #ffffff;
+  --ink: #0e1a33;
+  --muted: #4a5a78;
+  --line: #d2dbee;
+  --luna: #2458c9;
+  --luna-deep: #173f9a;
+  --grass: #3a9a35;
+  --on-luna: #ffffff;
+  --sky-top: #7fb8f5;
+  --sky-bot: #e4f1ff;
+  --hill: #4fae3f;
+  --term-bg: #0b1220;
+  --term-fg: #d7e3ff;
+  --win-a: #3b77e8;
+  --win-b: #1f4fc2;
+  --ok: #1d7a3a;
+  --warn: #9a5b00;
+  --no: #a1352b;
+  --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1122; --surface: #111b33; --ink: #e7eefc; --muted: #9fb0d0; --line: #223256;
+    --luna: #6b98f5; --luna-deep: #4a79e0; --grass: #5cc356; --on-luna: #08122b;
+    --sky-top: #1b3b78; --sky-bot: #2c5aa6; --hill: #2f7d2a; --term-bg: #060b16; --term-fg: #d7e3ff;
+    --ok: #6fd48a; --warn: #f0b45a; --no: #ff8f84; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1122; --surface: #111b33; --ink: #e7eefc; --muted: #9fb0d0; --line: #223256;
+  --luna: #6b98f5; --luna-deep: #4a79e0; --grass: #5cc356; --on-luna: #08122b;
+  --sky-top: #1b3b78; --sky-bot: #2c5aa6; --hill: #2f7d2a; --term-bg: #060b16; --term-fg: #d7e3ff;
+  --ok: #6fd48a; --warn: #f0b45a; --no: #ff8f84; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font-ui); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--luna); }
+:focus-visible { outline: 3px solid var(--luna); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+code { background: color-mix(in srgb, var(--luna) 12%, transparent); padding: 0.1em 0.4em; border-radius: 4px; }
+
+/* top bar */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; flex-wrap: wrap; }
+.brand { font: 600 1.25rem/1 var(--font-ui); letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+.brand b { color: var(--luna); }
+.bar nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--luna); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 5vw, 56px); align-items: center; padding-block: 28px 56px; }
+.eyebrow { font: 500 0.78rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero h1 { font-size: clamp(3.2rem, 9vw, 5.6rem); font-weight: 600; letter-spacing: -0.04em; margin: 14px 0 16px; }
+.hero h1 span { color: var(--luna); }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 34em; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.pill { font: 500 0.8rem/1 var(--font-mono); padding: 8px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); }
+
+/* mock desktop */
+.desk { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 40px -22px rgba(10, 30, 80, 0.55);
+  background: linear-gradient(var(--sky-top), var(--sky-bot) 62%); aspect-ratio: 5 / 4; min-height: 300px; }
+.desk .hill { position: absolute; left: -10%; right: -10%; bottom: 26px; height: 42%; background: var(--hill); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.mockwin { position: absolute; left: 7%; right: 9%; top: 9%; border-radius: 7px 7px 3px 3px; background: var(--term-bg); box-shadow: 0 8px 22px -8px rgba(0, 0, 20, 0.6); border: 2px solid var(--win-b); }
+.mockwin .tb { display: flex; align-items: center; gap: 8px; padding: 5px 7px; color: #fff; font: 600 12px/1 var(--font-ui);
+  background: linear-gradient(var(--win-a), var(--win-b)); border-radius: 4px 4px 0 0; }
+.mockwin .tb i { margin-left: auto; display: flex; gap: 4px; }
+.mockwin .tb i b { width: 14px; height: 14px; border-radius: 3px; background: #4f86f0; border: 1px solid #fff; }
+.mockwin .tb i b:last-child { background: #d9482f; }
+.mockwin pre { margin: 0; padding: 10px 12px 14px; color: var(--term-fg); font: 400 clamp(10.5px, 1.5vw, 12.5px)/1.55 var(--font-mono); overflow: hidden; white-space: pre; }
+.task { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; display: flex; align-items: stretch;
+  background: linear-gradient(#3a72e0, #2457c4); border-top: 1px solid #6d9bf5; }
+.startbtn { appearance: none; border: 0; cursor: pointer; padding: 0 16px 0 12px; color: #fff; font: italic 700 15px/1 var(--font-ui);
+  background: linear-gradient(#58b84d, #2f8b2a); border-radius: 0 12px 12px 0; text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.45); }
+.startbtn:hover { filter: brightness(1.08); }
+.clock { margin-left: auto; align-self: center; padding: 0 10px; color: #fff; font: 12px/1 var(--font-ui); }
+.menu { position: absolute; left: 0; bottom: 28px; width: min(62%, 230px); background: #fff; color: #10203f; border: 2px solid #2457c4; border-radius: 8px 8px 0 0; overflow: hidden; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+.menu .head { padding: 8px 10px; background: linear-gradient(#3b77e8, #2255c4); color: #fff; font: 600 13px/1 var(--font-ui); }
+.menu ul { list-style: none; margin: 0; padding: 4px 0; }
+.menu li { padding: 5px 12px; font: 13px/1.25 var(--font-ui); }
+.menu li:hover { background: #2f68dd; color: #fff; }
+.menu li.sep { padding: 0; border-top: 1px solid #c9d6ef; margin: 4px 0; pointer-events: none; }
+.deskcap { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+
+/* sections */
+section { padding-block: 48px; border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 26px; max-width: 46em; }
+.sec-head p { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; min-width: 0; }
+.box h3 { margin-bottom: 8px; }
+.box ul { margin: 0; padding-left: 1.1em; color: var(--muted); }
+.box li + li { margin-top: 4px; }
+.box p { color: var(--muted); }
+
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-x: auto; }
+.diagram pre.mermaid { margin: 0; text-align: center; }
+.diagram p { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+
+/* tabs */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.tab { appearance: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 0.92rem/1 var(--font-ui); padding: 10px 14px; border-radius: 6px; }
+.tab[aria-selected="true"] { background: var(--luna); border-color: var(--luna); color: var(--on-luna); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+.panel[hidden] { display: none; }
+.panel ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.panel .note { margin-top: 14px; color: var(--muted); font-size: 0.92rem; }
+.cmd { display: flex; align-items: center; gap: 10px; background: var(--term-bg); color: var(--term-fg); border-radius: 6px; padding: 10px 12px; margin-top: 12px; min-width: 0; }
+.cmd code { background: none; padding: 0; color: inherit; overflow-x: auto; white-space: nowrap; flex: 1; min-width: 0; }
+.copy { appearance: none; cursor: pointer; border: 1px solid #3a4a70; background: transparent; color: var(--term-fg); font: 500 0.8rem/1 var(--font-mono); padding: 6px 9px; border-radius: 4px; }
+
+/* status */
+.status { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.status .box h3 { display: flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.s-ok .dot { background: var(--ok); } .s-warn .dot { background: var(--warn); } .s-no .dot { background: var(--no); }
+.s-ok { border-top: 3px solid var(--ok); } .s-warn { border-top: 3px solid var(--warn); } .s-no { border-top: 3px solid var(--no); }
+
+footer { padding-block: 32px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; display: grid; gap: 8px; }
+
+@media (max-width: 760px) { .hero { grid-template-columns: minmax(0, 1fr); padding-block: 12px 40px; } .desk { aspect-ratio: 4 / 3.4; } }
+@media (prefers-reduced-motion: no-preference) { .tab, .copy, .startbtn { transition: background 0.15s, filter 0.15s; } }
 </style>
-</head>
-<body>
-<header>
-<div class="logo">XPI.</div>
-<nav>
-<a href="#about">About</a>
-<a href="#features">Features</a>
-<a href="#downloads">Downloads</a>
-</nav>
-</header>
-<main>
-<div class="hero">
-<div class="tag">● INDEPENDENT OPERATING SYSTEM PROJECT</div>
-<h1>Small devices.<br><span>Big ideas.</span></h1>
-<p class="intro">XPI is a bare-metal operating system project for x86 Pocket PCs and other compact devices. Built from the ground up.</p>
-<a class="button" href="#downloads">Get XPI ↗</a>
-<a class="button secondary" href="#about">Explore project</a>
-<div class="terminal">
-<strong>xpi@dev:~$</strong> xpi --info<br>
-XPI operating system project<br>
-architecture : x86<br>
-target : Pocket PCs / compact devices<br>
-foundation : bare metal<br>
-status : under development<br>
-<strong>xpi@dev:~$</strong> _
+
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="#top">X<b>Pi</b></a>
+    <nav aria-label="Page sections">
+      <a href="#inside">What's inside</a>
+      <a href="#how">How it works</a>
+      <a href="#run">Run it</a>
+      <a href="#status">Status</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Hobby operating system · x86 · Android</div>
+        <h1>X<span>Pi</span></h1>
+        <p class="lede">A small desktop operating system written from scratch in the style of Windows XP. It boots on a PC or in a virtual machine, and the Android app carries its own x86 emulator so the real thing runs on a phone.</p>
+        <div class="pills" aria-label="Key facts">
+          <span class="pill">No Linux underneath</span>
+          <span class="pill">8.25 MiB disk image</span>
+          <span class="pill">800×600 or 800×480</span>
+          <span class="pill">Saves files to disk</span>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <div class="desk" id="desk">
+          <div class="hill" aria-hidden="true"></div>
+          <div class="mockwin" role="img" aria-label="Command Prompt window listing three files">
+            <div class="tb"><span>Command Prompt</span><i aria-hidden="true"><b></b><b></b><b></b></i></div>
+<pre>XPi [Version 1.0]
+Type help for a list of commands.
+
+C:\My Documents&gt;dir
+ Directory of C:\My Documents
+
+        112  Notes.txt
+         47  Untitled.txt
+        141  Welcome.txt
+     3 File(s)      300 bytes</pre>
+          </div>
+          <div class="menu" id="menu" hidden>
+            <div class="head">User</div>
+            <ul>
+              <li>My Documents</li><li>My Computer</li><li>Notepad</li><li>Calculator</li><li>Paint</li><li>Minesweeper</li><li>Command Prompt</li>
+              <li class="sep"></li><li>Control Panel</li><li>Log Off</li><li>Turn Off</li>
+            </ul>
+          </div>
+          <div class="task">
+            <button class="startbtn" id="startbtn" type="button" aria-expanded="false" aria-controls="menu">start</button>
+            <span class="clock">7:32 PM</span>
+          </div>
+        </div>
+        <figcaption class="deskcap">A mock-up in plain HTML. The Command Prompt text is real output from XPi. Click start.</figcaption>
+      </figure>
+    </div>
+
+    <section id="inside">
+      <div class="sec-head">
+        <h2>What's inside</h2>
+        <p>Everything on screen is drawn by XPi's own code: the boot loader, the kernel, the window manager and the apps. There is no Linux, no browser engine and no graphics library.</p>
+      </div>
+      <div class="grid">
+        <div class="box"><h3>Apps</h3><ul>
+          <li>Explorer and My Documents</li><li>Notepad with a text cursor, Save and Save As</li><li>Command Prompt with <code>dir</code>, <code>cd</code>, <code>copy</code>, <code>type</code>, <code>echo &gt; file</code> and more</li><li>Calculator, Paint, Minesweeper</li></ul></div>
+        <div class="box"><h3>Desktop</h3><ul>
+          <li>Start menu, taskbar and clock</li><li>Windows that drag, resize, minimize and maximize</li><li>Resize cursors and mouse-wheel scrolling</li><li>Log-on screen: click the user to sign in, no password</li></ul></div>
+        <div class="box"><h3>Control Panel</h3><ul>
+          <li>Display: six wallpapers with a live preview</li><li>Sounds: on or off, volume, test button</li><li>System and Date and Time</li><li>Settings are saved to the disk image</li></ul></div>
+        <div class="box"><h3>Under the hood</h3><ul>
+          <li>BIOS boot sector, 32-bit protected mode, VESA graphics</li><li>PS/2 keyboard and mouse with wheel</li><li>IDE disk driver; files are written back about once a second</li><li>AC97 sound driver and ACPI power-off</li></ul></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="sec-head">
+        <h2>How it works</h2>
+        <p>The desktop and apps are one large piece of portable C. It is built into a PC kernel and disk image. On Android, a small x86 interpreter written only for XPi boots that same image, so the phone runs the real kernel.</p>
+      </div>
+      <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  UI["Desktop and apps<br/>(shared C code)"] --> K["x86 kernel<br/>drivers, disk, sound"]
+  K --> IMG["xpi.img<br/>boot sector, kernel, save area"]
+  IMG --> VM["UTM, QEMU<br/>or a real PC"]
+  IMG --> EMU["xpemu<br/>x86 interpreter in C"]
+  EMU --> APP["Android app<br/>touch, keys, audio"]
+  UI --> NAT["Native mode<br/>same UI, no emulation"]
+  NAT --> APP
+</pre>
+        <p>The emulator implements only what the XPi kernel uses: about 700 lines of C, a keyboard and mouse controller, an IDE disk, a clock and an AC97 sound card. It is not a general PC emulator and cannot boot other systems.</p>
+      </div>
+    </section>
+
+    <section id="run">
+      <div class="sec-head">
+        <h2>Run it</h2>
+        <p>Pick where you want to try it.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Where to run XPi">
+        <button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true" type="button">UTM on a Mac</button>
+        <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false" type="button" tabindex="-1">QEMU on a PC</button>
+        <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" type="button" tabindex="-1">Android, emulated</button>
+        <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" type="button" tabindex="-1">Android, native</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
+        <ol>
+          <li>Create a VM: Create a New Virtual Machine → Emulate → Other, with no boot ISO.</li>
+          <li>Set the display card to plain <code>VGA</code> and turn USB support off, so the mouse is a PS/2 mouse.</li>
+          <li>Delete the blank disk and import <code>xpi.img</code> as the only IDE drive.</li>
+          <li>For sound, add a sound device and choose <code>Intel AC97</code>.</li>
+          <li>Start it. Click the window to capture the mouse and release it with Ctrl+Option.</li>
+        </ol>
+        <p class="note">To update the OS and keep saved files, quit the VM and run <code>python3 update-os.py &lt;disk image in the .utm bundle&gt; xpi.img</code>.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+        <ol>
+          <li>Build the image with <code>make</code> in the project folder, or use a prebuilt <code>xpi.img</code>.</li>
+          <li>Run the script, which starts QEMU with a VGA display, a PS/2 mouse and an AC97 sound card:</li>
+        </ol>
+        <div class="cmd"><code id="qcmd">./run-qemu-x86.sh</code><button class="copy" type="button" data-copy="qcmd">Copy</button></div>
+        <p class="note">Start → Turn Off asks the virtual machine to power off.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <ol>
+          <li>Build the APK with the included GitHub Actions workflow, or open the folder in Android Studio and choose Build → Build APK(s).</li>
+          <li>Copy <code>app-debug.apk</code> to the phone, allow installs from unknown sources and open it.</li>
+          <li>Press Home and choose <strong>XPi (emulated)</strong>. Tap Always to make it the home screen.</li>
+        </ol>
+        <p class="note">Built for the Samsung GT-I8262 (480×800, held sideways as 800×480). The app installs on Android 4.0 and newer. Saved files go to the app's private storage.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <p>The second launcher icon, <strong>XPi (native)</strong>, runs the same desktop code directly on the phone with no emulation. It is faster, but it is not the real kernel. The app also falls back to it on its own if the emulator stops on something it cannot run.</p>
+        <p class="note">Native mode keeps its own saved files, separate from the emulated system's.</p>
+      </div>
+    </section>
+
+    <section id="status">
+      <div class="sec-head">
+        <h2>Status</h2>
+        <p>What has been checked, what has not, and what is missing.</p>
+      </div>
+      <div class="status">
+        <div class="box s-ok"><h3><span class="dot"></span>Checked on a PC</h3><ul>
+          <li>The PC image booted and ran in UTM (confirmed on an earlier build)</li>
+          <li>The emulator boots the real kernel and passes tests for typing, saving, restart and Turn Off</li>
+          <li>Files survive a restart in the emulator</li>
+          <li>Window drag, resize, apps and Control Panel pass automated tests and screenshot checks</li></ul></div>
+        <div class="box s-warn"><h3><span class="dot"></span>Not tested yet</h3><ul>
+          <li>The Android app has never been compiled or installed on a device</li>
+          <li>Speed of the emulator on a phone's 1.2 GHz ARM chip</li>
+          <li>Sound output on Android and in UTM for the latest build</li>
+          <li>Any installation on a real phone</li></ul></div>
+        <div class="box s-no"><h3><span class="dot"></span>Not built</h3><ul>
+          <li>USB keyboard and mouse (PS/2 only)</li>
+          <li>On-screen keyboard for touch</li>
+          <li>A bootloader or UEFI for the phone itself</li>
+          <li>The Raspberry Pi version, kept in <code>legacy-pi</code> but no longer maintained</li></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>XPi's icons, wallpapers and sounds come from Microsoft's Windows XP and were supplied by the author. Builds that contain them are for private use, so no download is offered on this page.</p>
+    <p>XPi is an independent hobby project and is not affiliated with or endorsed by Microsoft.</p>
+  </footer>
 </div>
-</div>
-<section id="about"><div class="container">
-<div class="tag">01 / ABOUT</div>
-<h2>A new OS for small machines.</h2>
-<p>XPI aims to bring a purpose-built operating system to compact x86 hardware. Not just another desktop theme. A new foundation.</p>
-</div></section>
-<section id="features"><div class="container">
-<div class="tag">02 / FEATURES</div>
-<h2>Project direction</h2>
-<div class="cards">
-<div class="card"><h3>01 / Bare metal</h3><p>Designed around direct hardware operation.</p></div>
-<div class="card"><h3>02 / x86</h3><p>Targeting x86-based hardware.</p></div>
-<div class="card"><h3>03 / Pocket PCs</h3><p>Designed with compact devices in mind.</p></div>
-</div>
-</div></section>
-<section id="downloads"><div class="container">
-<div class="tag">03 / DOWNLOADS</div>
-<h2>Get XPI.</h2>
-<div class="download">
-<div class="tag">LATEST RELEASE</div>
-<h3>Download XPI</h3>
-<p>Get the latest available version of XPI.</p>
-<a class="button" href="https://archive.org/details/xpi_20261214">Download latest version ↗</a>
-</div>
-</div></section>
-</main>
-<footer>XPI. — An independent x86 operating system project.<br><br>© 2026 XPI Project</footer>
-</body>
-</html>
+
+<script>
+(function () {
+  var btn = document.getElementById('startbtn'), menu = document.getElementById('menu'), desk = document.getElementById('desk');
+  function setMenu(open) { menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); setMenu(menu.hidden); });
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function pick(i, focus) {
+    tabs.forEach(function (t, n) {
+      var on = n === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(i, false); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); pick((i + 1) % tabs.length, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); pick((i + tabs.length - 1) % tabs.length, true); }
+    });
+  });
+
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('data-copy')), txt = el.textContent;
+      function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+      function fallback() { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+      try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+
+<!--claude-mermaid-runtime-begin:4550-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+if(typeof mermaid==='undefined')return;
+var atLoad=mermaid.startOnLoad;
+mermaid.startOnLoad=false;
+mermaid.registerExternalDiagrams([{id:'eventmodeling',detector:function(){return false;},loader:function(){return Promise.reject(new Error('not drawn'));}}]);
+try{mermaid.detectType('eventmodeling\ntf 01 evt A');}catch(e){if(e.name==='UnknownDiagramError'){mermaid.startOnLoad=atLoad;return;}}
+throw new Error('Mermaid guard is not in effect');
+})();
+(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+function source(el){
+var out='';
+for(var n=el.firstChild;n;n=n.nextSibling){
+if(n.nodeType===3)out+=n.data;
+else if(n.nodeName==='BR')out+='<br>';
+else if(n.nodeType===1)out+=(out.slice(-1)==='<'&&n.textContent[0]==='>'?'<'+n.localName+'>':'')+source(n);
+}
+return out;
+}
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:source(pre),text:pre.textContent};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function token(){
+try{return window.crypto.getRandomValues(new Uint32Array(4)).join('-');}
+catch(e){return Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);}
+}
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var name='claude-mermaid-'+seq++;
+var id='claude-mermaid-'+token();
+mermaid.render(id,it.src).catch(function(e){
+if(it.src===it.text)throw e;
+return mermaid.render(id,it.text);
+}).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg.split(id).join(name);
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+
+</body></html>
